@@ -17,7 +17,7 @@ BLUE, RED, GREY = "#2072B7", "#E81F26", "#9AA5B1"
 
 st.set_page_config(page_title="Rủi ro tín dụng · Apache Spark", layout="wide")
 st.title("Dashboard dự đoán rủi ro vỡ nợ tín dụng")
-st.caption("Dữ liệu Home Credit · xử lý bằng Apache Spark (HDFS, Spark SQL, MLlib) · Thực hiện: Nguyễn Hải Đăng · GVHD: TS. Ngô Dương Hà")
+st.caption("Dữ liệu Home Credit · xử lý bằng Apache Spark (HDFS, Spark SQL, MLlib) · Nhóm: Nguyễn Hải Đăng, Nguyễn Bình An · GVHD: TS. Ngô Dương Hà")
 
 if not (RES / "ket_qua.json").exists():
     st.error("Chưa có results/ket_qua.json. Hãy chạy hết notebook credit_risk_spark.ipynb trước.")
@@ -175,6 +175,9 @@ with tab4:
 
     @st.cache_resource(show_spinner="Đang khởi động Spark và nạp mô hình...")
     def spark_objects():
+        import os, sys
+        os.environ.setdefault("PYSPARK_PYTHON", sys.executable)  # worker dùng cùng bản Python với dashboard
+        os.environ.setdefault("PYSPARK_DRIVER_PYTHON", sys.executable)
         from pyspark.sql import SparkSession
         from pyspark.ml import PipelineModel
         from pyspark.ml.classification import (GBTClassificationModel, LogisticRegressionModel,
@@ -185,8 +188,10 @@ with tab4:
         spark.sparkContext.setLogLevel("ERROR")
         loader = {"GBT": GBTClassificationModel, "Random Forest": RandomForestClassificationModel,
                   "Logistic Regression": LogisticRegressionModel}[BEST]
-        prep = PipelineModel.load(S["duong_dan_tien_xu_ly"])
-        model = loader.load(S["duong_dan_mo_hinh"])
+        def local(p):  # đường dẫn lưu trong ket_qua.json là tuyệt đối; nếu đã chuyển thư mục thì tìm trong results/
+            return p if Path(p).exists() else str((RES / Path(p).name).resolve())
+        prep = PipelineModel.load(local(S["duong_dan_tien_xu_ly"]))
+        model = loader.load(local(S["duong_dan_mo_hinh"]))
         feats = spark.read.parquet(S["duong_dan_dac_trung"])
         return spark, prep, model, feats
 

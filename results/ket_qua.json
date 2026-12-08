@@ -1,13 +1,13 @@
 {
   "so_ho_so": 307511,
-  "so_cot_bang_dac_trung": 161,
-  "so_chieu_vector": 299,
+  "so_cot_bang_dac_trung": 162,
+  "so_chieu_vector": 300,
   "ti_le_vo_no": 0.0807,
   "mo_hinh_tot_nhat": "GBT",
   "luu_tru": "hdfs",
   "duong_dan_dac_trung": "hdfs://localhost:9000/credit-risk/parquet/features",
-  "duong_dan_mo_hinh": "/Users/haidangw/Desktop/big data/credit-risk-spark/results/model_GBT",
-  "duong_dan_tien_xu_ly": "/Users/haidangw/Desktop/big data/credit-risk-spark/results/prep_pipeline",
+  "duong_dan_mo_hinh": "/Users/haidangw/credit-risk-run/results/model_GBT",
+  "duong_dan_tien_xu_ly": "/Users/haidangw/credit-risk-run/results/prep_pipeline",
   "thong_ke_du_lieu": [
     {
       "bang": "application_train",
@@ -115,36 +115,37 @@
     "so_cot_thieu": 64,
     "so_cot_thieu_tren_50": 41,
     "days_employed_365243": 55374,
-    "nguong_thu_nhap": 117000000.0
+    "thu_nhap_p99_9": 117000000.0,
+    "thu_nhap_max": 117000000.0
   },
   "ket_qua_mo_hinh": [
     {
       "Mo_hinh": "Logistic Regression",
-      "AUC_ROC": 0.7621,
-      "AUC_PR": 0.2385,
-      "TP": 3356,
-      "FP": 17005,
-      "FN": 1473,
-      "TN": 39462,
-      "Accuracy": 0.6985,
-      "Precision": 0.1648,
-      "Recall": 0.695,
-      "F1": 0.2665,
-      "Thoi_gian_huan_luyen_s": 3.66
+      "AUC_ROC": 0.7624,
+      "AUC_PR": 0.2391,
+      "TP": 3360,
+      "FP": 17015,
+      "FN": 1469,
+      "TN": 39452,
+      "Accuracy": 0.6984,
+      "Precision": 0.1649,
+      "Recall": 0.6958,
+      "F1": 0.2666,
+      "Thoi_gian_huan_luyen_s": 5.05
     },
     {
       "Mo_hinh": "Random Forest",
-      "AUC_ROC": 0.7488,
-      "AUC_PR": 0.2186,
-      "TP": 3261,
-      "FP": 16637,
-      "FN": 1568,
-      "TN": 39830,
-      "Accuracy": 0.703,
-      "Precision": 0.1639,
-      "Recall": 0.6753,
-      "F1": 0.2638,
-      "Thoi_gian_huan_luyen_s": 21.55
+      "AUC_ROC": 0.7476,
+      "AUC_PR": 0.2195,
+      "TP": 3254,
+      "FP": 16870,
+      "FN": 1575,
+      "TN": 39597,
+      "Accuracy": 0.6991,
+      "Precision": 0.1617,
+      "Recall": 0.6738,
+      "F1": 0.2608,
+      "Thoi_gian_huan_luyen_s": 22.18
     },
     {
       "Mo_hinh": "GBT",
@@ -158,23 +159,24 @@
       "Precision": 0.1705,
       "Recall": 0.6788,
       "F1": 0.2726,
-      "Thoi_gian_huan_luyen_s": 21.41
+      "Thoi_gian_huan_luyen_s": 23.75
     }
   ],
   "thoi_gian_s": {
-    "1_doc_csv_infer_schema": 9.43,
-    "2_ghi_parquet": 16.04,
-    "3a_dem_dong_csv": 0.55,
-    "3b_dem_dong_parquet": 0.14,
-    "2a_kiem_tra_trung_lap": 19.92,
-    "4_tong_hop_join_ghi_parquet": 13.38,
-    "5_fit_tien_xu_ly": 8.46,
-    "6_train_Logistic Regression": 3.66,
-    "6_train_Random Forest": 21.55,
-    "6_train_GBT": 21.41,
-    "8a_pandas_csv": 1.64,
-    "8b_spark_csv": 4.95,
-    "8c_spark_parquet": 0.43
+    "1_doc_csv_infer_schema": 10.46,
+    "2_ghi_parquet": 16.51,
+    "3a_truy_van_csv": 4.54,
+    "3b_truy_van_parquet": 0.84,
+    "2a_kiem_tra_trung_lap": 15.01,
+    "4_tong_hop_join_ghi_parquet": 10.9,
+    "5_fit_tien_xu_ly": 9.18,
+    "6_train_Logistic Regression": 5.05,
+    "6_train_Random Forest": 22.18,
+    "6_train_GBT": 23.75,
+    "7_cross_validation": 159.82,
+    "8a_pandas_csv": 1.79,
+    "8b_spark_csv": 5.97,
+    "8c_spark_parquet": 1.15
   },
-  "spark_version": "3.5.9"
+  "spark_version": "3.5.10"
 }

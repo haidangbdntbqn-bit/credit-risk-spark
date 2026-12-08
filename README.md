@@ -2,7 +2,7 @@
 
 Pipeline Big Data dự đoán khả năng một khách hàng gặp khó khăn trả nợ, dùng bộ dữ liệu [Home Credit Default Risk](https://www.kaggle.com/competitions/home-credit-default-risk/data): **2,5 GB, 7 bảng, bảng lớn nhất 27 triệu dòng**. Dữ liệu lưu trên **HDFS**, xử lý bằng **Apache Spark** (Spark SQL, DataFrame, MLlib), kết quả hiển thị trên dashboard **Streamlit**.
 
-Đồ án cá nhân môn Nhập môn Big Data (HUIT).
+Đồ án nhóm môn Nhập môn Big Data (HUIT) · GVHD: TS. Ngô Dương Hà · Nhóm: Nguyễn Hải Đăng (2001230172), Nguyễn Bình An (2001230003).
 
 ## Kết quả
 
@@ -11,17 +11,17 @@ Pipeline Big Data dự đoán khả năng một khách hàng gặp khó khăn tr
 
 | Mô hình | AUC-ROC | AUC-PR | Precision | Recall | F1 | Huấn luyện (giây) |
 |---|---|---|---|---|---|---|
-| Logistic Regression | 0,7621 | 0,2385 | 0,165 | 0,695 | 0,267 | 3,7 |
-| Random Forest | 0,7488 | 0,2186 | 0,164 | 0,675 | 0,264 | 21,6 |
-| GBT | 0,7645 | 0,2463 | 0,171 | 0,679 | 0,273 | 21,4 |
+| Logistic Regression | 0,7624 | 0,2391 | 0,165 | 0,696 | 0,267 | 5,0 |
+| Random Forest | 0,7476 | 0,2195 | 0,162 | 0,674 | 0,261 | 22,2 |
+| GBT | 0,7645 | 0,2463 | 0,171 | 0,679 | 0,273 | 23,8 |
 
 Dữ liệu: **58.441.149 dòng** từ 7 bảng; CSV 2.534 MB → Parquet 666 MB (giảm 74%).
 
 | Đọc và tổng hợp bảng installments_payments | Thời gian (giây) |
 |---|---|
-| pandas + CSV | 1,6 |
-| Spark + CSV | 5,0 |
-| Spark + Parquet | 0,4 |
+| pandas + CSV | 1,8 |
+| Spark + CSV (HDFS) | 6,0 |
+| Spark + Parquet (HDFS) | 1,1 |
 <!-- KET_QUA_END -->
 
 | Đường ROC của 3 mô hình | 20 đặc trưng quan trọng nhất |
@@ -33,6 +33,14 @@ Dữ liệu: **58.441.149 dòng** từ 7 bảng; CSV 2.534 MB → Parquet 666 MB
 | Đánh giá mô hình | Chấm điểm hồ sơ |
 |---|---|
 | ![](docs/images/dashboard-danh-gia.png) | ![](docs/images/dashboard-cham-diem.png) |
+
+## Ảnh chụp khi chạy
+
+| HDFS: 7 tệp CSV, khối 128 MB | Spark UI: kế hoạch JOIN với AQE |
+|---|---|
+| ![HDFS](docs/images/hdfs-raw.png) | ![Spark SQL](docs/images/spark-ui-sql-join.png) |
+| **Spark UI: 6.923 task trên 10 nhân** | **Dashboard: tổng quan dữ liệu** |
+| ![Executors](docs/images/spark-ui-executors.png) | ![Tổng quan](docs/images/dashboard-tong-quan.png) |
 
 ## Luồng xử lý
 
@@ -113,7 +121,7 @@ Không cài HDFS thì đặt `STORAGE = "local"` ở ô cấu hình của notebo
 jupyter notebook credit_risk_spark.ipynb
 ```
 
-Chạy thử với `SAMPLE_FRACTION = 0.2`; chạy đầy đủ với `1.0` (khoảng 20–40 phút trên MacBook Air M4). Xem tiến trình Spark tại http://localhost:4040.
+Chạy thử với `SAMPLE_FRACTION = 0.2`; chạy đầy đủ với `1.0` (khoảng 6 phút trên MacBook Air M4, kể cả CrossValidator). Xem tiến trình Spark tại http://localhost:4040.
 
 **5. Dashboard**
 
@@ -130,7 +138,9 @@ streamlit run app.py
 | `OutOfMemoryError` | Giảm `SAMPLE_FRACTION` hoặc đặt `spark.driver.memory` là `6g` |
 | GBT chạy quá lâu | Giảm `maxIter` của GBT từ 60 xuống 30 |
 | Dashboard báo thiếu `ket_qua.json` | Chạy hết notebook trước |
+| `Service 'sparkDriver' could not bind` | Chạy `export SPARK_LOCAL_IP=127.0.0.1` trước khi mở Jupyter hoặc Streamlit |
 
-## Tác giả
+## Nhóm thực hiện
 
-**Nguyễn Hải Đăng** – [github.com/haidangbdntbqn-bit](https://github.com/haidangbdntbqn-bit)
+- **Nguyễn Hải Đăng** (2001230172) – [github.com/haidangbdntbqn-bit](https://github.com/haidangbdntbqn-bit)
+- **Nguyễn Bình An** (2001230003)
